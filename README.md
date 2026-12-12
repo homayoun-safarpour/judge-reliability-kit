@@ -1,14 +1,12 @@
-﻿# judge-reliability-kit
+# judge-reliability-kit
 
-**A low kappa says your LLM judge panel disagrees, but it does not say whether to fix the rubric or the task.**
+Three judges can be consistent with themselves and still disagree with each other.
 
-Homayoun Safarpour
+In the [sample report](examples/report.md), mean self-consistency is 0.867 and Fleiss’ kappa is 0.242. The two statistics answer different questions. Start with the items where individual judges repeat their answers but the panel splits. Those are good candidates for a clearer scoring rule.
+
+[Inspect the ratings](examples/judge_panel_ratings.json) · [Compare an ambiguous item](examples/ambiguous_item_output.txt) · Homayoun Safarpour
 
 [![CI](https://github.com/homayoun-safarpour/judge-reliability-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/homayoun-safarpour/judge-reliability-kit/actions/workflows/ci.yml) [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-
-LLM-as-judge reliability: diagnose why an LLM judge panel disagrees, so you know whether to fix the rubric or the task.
-
-judge-reliability-kit is a Python package that reads repeated ratings from a panel of language-model judges and reports why the panel disagrees. We built it because a low kappa can come from ambiguous items or from an underspecified rubric, whereas the two causes need opposite fixes and give the same number. Given at least two ratings per judge per item, it compares how often each judge repeats itself with how often the judges agree, and gives every item one of four verdicts. It produces a Markdown report and exits 1 when the panel's Fleiss kappa is below 0.6, so that a CI job can refuse scores from an unreliable panel.
 
 ```bash
 git clone https://github.com/homayoun-safarpour/judge-reliability-kit
@@ -30,7 +28,7 @@ Those are the first lines of the report it prints. The rest adds the share of ea
 
 ![judge-reliability-kit: repeated judge ratings is checked by self-consistency vs agreement; the result is kappa 0.242 with exit 1](docs/readme-flow.svg)
 
-[How it works](#how-it-works) · [Results](#what-each-result-means) · [Limits](#limits) · [Interview pack](docs/INTERVIEW.md) · [Cite](#citation) · Part of [a small open stack for checking AI agents and their judges](https://homayoun-safarpour.github.io)
+[How it works](#how-it-works) · [Exit codes](#what-each-result-means) · [Limits](#limits) · [More projects](https://homayoun-safarpour.github.io/#projects)
 
 ## What each result means
 
@@ -129,7 +127,7 @@ print(scale_direction_bias(scores, scale_min=1, scale_max=5))
 
 A judge that gives the top number on either scale is flagged (`test_scale_direction_flags_numeric_prior`), and a judge whose reversed scores map back exactly is not (`test_scale_direction_passes_faithful_judge`).
 
-Interview pack: [docs/INTERVIEW.md](docs/INTERVIEW.md), five talking points and three questions.
+[How to interpret disagreement](docs/INTERVIEW.md).
 
 ## Limits
 

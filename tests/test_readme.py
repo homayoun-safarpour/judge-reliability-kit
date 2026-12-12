@@ -12,7 +12,7 @@ def test_readme_h1_matches_repo_name():
     assert README.lstrip().startswith("# judge-reliability-kit\n")
 
 
-def test_readme_first_screen_matches_top100_craft():
+def test_readme_opens_with_a_reproducible_example():
     pip_at = README.find("pip install")
     problem_at = README.find("## The problem")
     assert 0 <= pip_at < problem_at
@@ -24,7 +24,7 @@ def test_readme_first_screen_matches_top100_craft():
     assert "judgekit report examples/judge_panel_ratings.json" in head
     assert "0.242" in head
     assert "rubric_underspecified" in head
-    assert "Interview pack" not in head
+    assert "docs/INTERVIEW.md" not in head
     assert "\u2014" not in head
 
 
