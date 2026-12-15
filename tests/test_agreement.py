@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from judgekit import (
+from judge_reliability_kit import (
     cohen_kappa,
     fleiss_kappa,
     interpret_kappa,
@@ -88,3 +88,28 @@ def test_rejects_ragged_input():
 def test_rejects_single_judge():
     with pytest.raises(ValueError):
         fleiss_kappa([["a"], ["b"]])
+
+
+def test_one_disagreement_in_a_large_panel_is_not_perfect_agreement():
+    # Two judges, 100,000 items, one disagreement. Expected agreement is very
+    # close to 1, and the exact Fleiss kappa is -1/199999: below zero, not 1.
+    ratings = [["a", "a"]] * 99_999 + [["a", "b"]]
+    kappa = fleiss_kappa(ratings)
+    assert kappa < 0.0
+    # Floating point costs a few digits when expected agreement is this close to 1.
+    assert kappa == pytest.approx(-1 / 199_999, rel=1e-4)
+
+
+def test_cohen_near_constant_labels_are_not_perfect_agreement():
+    a = ["y"] * 100_000
+    b = ["y"] * 99_999 + ["n"]
+    assert cohen_kappa(a, b) == pytest.approx(0.0, abs=1e-9)
+
+
+def test_interval_alpha_does_not_depend_on_the_unit():
+    big = [[1.0, 2.0], [2.0, 1.0], [1.0, 2.0], [2.0, 1.0]]
+    small = [[x * 1e-6 for x in row] for row in big]
+    assert krippendorff_alpha(big, level="interval") < 0.0
+    assert krippendorff_alpha(small, level="interval") == pytest.approx(
+        krippendorff_alpha(big, level="interval")
+    )

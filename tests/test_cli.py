@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from judgekit.cli import main
+from judge_reliability_kit.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -2,16 +2,16 @@
 
 Three judges can be consistent with themselves and still disagree with each other.
 
-In the [sample report](examples/report.md), mean self-consistency is 0.867 and Fleiss’ kappa is 0.242. The two statistics answer different questions. Start with the items where individual judges repeat their answers but the panel splits. Those are good candidates for a clearer scoring rule.
+In the [sample report](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/examples/report.md), mean self-consistency is 0.867 and Fleiss’ kappa is 0.242. The two statistics answer different questions. Start with the items where individual judges repeat their answers but the panel splits. Those are good candidates for a clearer scoring rule.
 
-[Inspect the ratings](examples/judge_panel_ratings.json) · [Compare an ambiguous item](examples/ambiguous_item_output.txt) · Homayoun Safarpour
+[Inspect the ratings](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/examples/judge_panel_ratings.json) · [Compare an ambiguous item](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/examples/ambiguous_item_output.txt) · Homayoun Safarpour
 
-[![CI](https://github.com/homayoun-safarpour/judge-reliability-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/homayoun-safarpour/judge-reliability-kit/actions/workflows/ci.yml) [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/homayoun-safarpour/judge-reliability-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/homayoun-safarpour/judge-reliability-kit/actions/workflows/ci.yml) [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/LICENSE)
 
 ```bash
 git clone https://github.com/homayoun-safarpour/judge-reliability-kit
 cd judge-reliability-kit && pip install -e .
-judgekit report examples/judge_panel_ratings.json
+judge-reliability-kit report examples/judge_panel_ratings.json
 ```
 
 ```text
@@ -24,9 +24,9 @@ judgekit report examples/judge_panel_ratings.json
 - **Dominant cause of disagreement:** `rubric_underspecified`
 ```
 
-Those are the first lines of the report it prints. The rest adds the share of each cause, the self-consistency of each judge and the contested items, as in [`examples/report.md`](examples/report.md). That command exits 1, because 0.242 is below 0.6. Add `-o reliability.md` to write the report to a file.
+Those are the first lines of the report it prints. The rest adds the share of each cause, the self-consistency of each judge and the contested items, as in [`examples/report.md`](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/examples/report.md). That command exits 1, because 0.242 is below 0.6. Add `-o reliability.md` to write the report to a file.
 
-![judge-reliability-kit: repeated judge ratings is checked by self-consistency vs agreement; the result is kappa 0.242 with exit 1](docs/readme-flow.svg)
+![judge-reliability-kit: repeated judge ratings is checked by self-consistency vs agreement; the result is kappa 0.242 with exit 1](https://raw.githubusercontent.com/homayoun-safarpour/judge-reliability-kit/main/docs/readme-flow.svg)
 
 [How it works](#how-it-works) · [Exit codes](#what-each-result-means) · [Limits](#limits) · [More projects](https://homayoun-safarpour.github.io/#projects)
 
@@ -48,7 +48,7 @@ The exit code depends only on the single-pass kappa. Each item also gets a verdi
 | `rubric_underspecified` | Every judge repeats itself, but cross-judge consensus is below 0.6 | The rubric: pin the disputed clause and add a boundary example |
 | `judge_unstable` | One judge's self-consistency across all items is below half the self-consistency threshold (0.4 by default), and every item marked ambiguous is relabelled | The judge: lower the temperature, fix the prompt, or replace the model |
 
-Exit 0 shows that the judges agree with each other. It does not show that they agree with a human or that their labels are correct. The claim limits are in [`docs/RELIABILITY_CARD.md`](docs/RELIABILITY_CARD.md).
+Exit 0 shows that the judges agree with each other. It does not show that they agree with a human or that their labels are correct. The claim limits are in [`docs/RELIABILITY_CARD.md`](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/docs/RELIABILITY_CARD.md).
 
 ## Use this when
 
@@ -60,7 +60,9 @@ Exit 0 shows that the judges agree with each other. It does not show that they a
 | You want to know whether a judge changed over time against human anchors | No. Use [judge-drift-sentinel](https://github.com/homayoun-safarpour/judge-drift-sentinel) |
 | You want a model to grade answers | No. This package never calls a model. [judge-field-guide](https://github.com/homayoun-safarpour/judge-field-guide) lists tools that do |
 
-The package is not on PyPI yet. `pip install git+https://github.com/homayoun-safarpour/judge-reliability-kit` is the other way to install it, and `pip install -e ".[dev]"` adds pytest and ruff.
+Version 0.2.0 is the first one prepared for PyPI, where the install line is `python -m pip install judge-reliability-kit`. If PyPI does not have it yet, `pip install git+https://github.com/homayoun-safarpour/judge-reliability-kit` installs it from GitHub. `pip install -e ".[dev]"` adds pytest and ruff.
+
+Since 0.2.0 the Python package is imported as `judge_reliability_kit` and the command is `judge-reliability-kit`. Both were `judgekit` before. Another project on PyPI already ships a package and a command called `judgekit`, and two installs with one name overwrite each other. To migrate, change `import judgekit` to `import judge_reliability_kit` and `judgekit report` to `judge-reliability-kit report`. An editable install made before the change needs `pip install -e .` again.
 
 ## The problem
 
@@ -73,7 +75,7 @@ The two causes become separable once each judge scores each item more than once.
 From Python, `ratings[item_id][judge_id]` is the list of repeated labels from that judge:
 
 ```python
-from judgekit import decompose
+from judge_reliability_kit import decompose
 
 ratings = {
     "REC001": {
@@ -104,11 +106,11 @@ In REC001 every judge repeats itself and they still disagree, whereas in REC002 
 
 | Module | What it does |
 |---|---|
-| `judgekit.agreement` | `fleiss_kappa`, `cohen_kappa`, `krippendorff_alpha` (skipped items as `None`), `pairwise_kappas`, `percent_agreement`, and `interpret_kappa` (Landis and Koch bands) |
-| `judgekit.decompose` | Per-item verdicts with an action for each, plus intra-judge and inter-judge agreement for the panel |
-| `judgekit.probes` | `position_bias`, `verbosity_bias` and `self_enhancement_bias`, which change one thing that should not matter and call your own `score_fn` or `compare_fn`, and `scale_direction_bias`, which reads recorded scores |
-| `judgekit.report` | `markdown_report`, which opens with the diagnosis and the action |
-| `judgekit.cli` | The `judgekit report` command and its exit code |
+| `judge_reliability_kit.agreement` | `fleiss_kappa`, `cohen_kappa`, `krippendorff_alpha` (skipped items as `None`), `pairwise_kappas`, `percent_agreement`, and `interpret_kappa` (Landis and Koch bands) |
+| `judge_reliability_kit.decompose` | Per-item verdicts with an action for each, plus intra-judge and inter-judge agreement for the panel |
+| `judge_reliability_kit.probes` | `position_bias`, `verbosity_bias` and `self_enhancement_bias`, which change one thing that should not matter and call your own `score_fn` or `compare_fn`, and `scale_direction_bias`, which reads recorded scores |
+| `judge_reliability_kit.report` | `markdown_report`, which opens with the diagnosis and the action |
+| `judge_reliability_kit.cli` | The `judge-reliability-kit report` command and its exit code |
 
 `percent_agreement` is kept to show how it misleads: two judges who say "exclude" on 49 of 50 items agree on 96% of them, yet their Cohen kappa is below zero (`test_imbalance_trap_high_percent_low_kappa`).
 
@@ -119,7 +121,7 @@ In REC001 every judge repeats itself and they still disagree, whereas in REC002 
 `scale_direction_bias` asks whether a judge follows the rubric's meaning or just favours a large number. Score each item twice: once with the rubric as written, and once with the same rubric with the scale reversed, so that the best anchor carries the lowest number. The probe maps each reversed score back (`max + min - score`) and reports the mean absolute gap as a share of the scale width. It flags the judge at 0.10 or more, a tenth of the scale (0.4 points on 1 to 5). The idea comes from the scale-reversal probe in [arXiv:2611.25588](https://arxiv.org/abs/2611.25588).
 
 ```python
-from judgekit import scale_direction_bias
+from judge_reliability_kit import scale_direction_bias
 
 scores = {"q1": (5, 5), "q2": (4, 5)}  # item: (normal scale, reversed scale)
 print(scale_direction_bias(scores, scale_min=1, scale_max=5))
@@ -127,7 +129,7 @@ print(scale_direction_bias(scores, scale_min=1, scale_max=5))
 
 A judge that gives the top number on either scale is flagged (`test_scale_direction_flags_numeric_prior`), and a judge whose reversed scores map back exactly is not (`test_scale_direction_passes_faithful_judge`).
 
-[How to interpret disagreement](docs/INTERVIEW.md).
+[How to interpret disagreement](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/docs/INTERVIEW.md).
 
 ## Limits
 
@@ -141,7 +143,7 @@ A judge that gives the top number on either scale is flagged (`test_scale_direct
 
 ```yaml
 - name: Judge panel must be reliable before we ship scores
-  run: judgekit report data/panel_ratings.json -o reliability.md
+  run: judge-reliability-kit report data/panel_ratings.json -o reliability.md
 ```
 
 The step fails when the panel kappa is below 0.6, and `reliability.md` says which fix to make first.
@@ -169,4 +171,4 @@ Author: Homayoun Safarpour · [LinkedIn](https://www.linkedin.com/in/homayoun-sa
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/LICENSE).

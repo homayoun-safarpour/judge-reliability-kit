@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from judgekit import decompose
+from judge_reliability_kit import decompose
 
 HERE = Path(__file__).parent
 

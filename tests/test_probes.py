@@ -1,6 +1,6 @@
 import pytest
 
-from judgekit import (
+from judge_reliability_kit import (
     decompose,
     markdown_report,
     position_bias,
