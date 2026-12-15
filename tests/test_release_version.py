@@ -59,3 +59,8 @@ def test_publish_workflow_checks_before_it_uploads():
         assert needed in lines[:upload_at], needed
     assert "url: https://pypi.org/p/judge-reliability-kit" in lines
     assert "workflow_dispatch" not in text
+
+
+def test_readme_gives_the_pypi_install_line():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "`python -m pip install judge-reliability-kit`" in text

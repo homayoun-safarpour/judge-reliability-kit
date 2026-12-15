@@ -60,7 +60,7 @@ Exit 0 shows that the judges agree with each other. It does not show that they a
 | You want to know whether a judge changed over time against human anchors | No. Use [judge-drift-sentinel](https://github.com/homayoun-safarpour/judge-drift-sentinel) |
 | You want a model to grade answers | No. This package never calls a model. [judge-field-guide](https://github.com/homayoun-safarpour/judge-field-guide) lists tools that do |
 
-Version 0.2.0 is the first one prepared for PyPI, where the install line is `python -m pip install judge-reliability-kit`. If PyPI does not have it yet, `pip install git+https://github.com/homayoun-safarpour/judge-reliability-kit` installs it from GitHub. `pip install -e ".[dev]"` adds pytest and ruff.
+The package is on PyPI: `python -m pip install judge-reliability-kit` installs the command without a clone. The example files used on this page are in the repository, which is why the steps above clone it. In a clone, `pip install -e ".[dev]"` adds pytest and ruff.
 
 Since 0.2.0 the Python package is imported as `judge_reliability_kit` and the command is `judge-reliability-kit`. Both were `judgekit` before. Another project on PyPI already ships a package and a command called `judgekit`, and two installs with one name overwrite each other. To migrate, change `import judgekit` to `import judge_reliability_kit` and `judgekit report` to `judge-reliability-kit report`. An editable install made before the change needs `pip install -e .` again.
 
