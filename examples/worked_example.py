@@ -11,7 +11,7 @@ does not tell you what to DO about it - and the decomposition does.
 import json
 from pathlib import Path
 
-from judgekit import decompose, interpret_kappa, markdown_report
+from judge_reliability_kit import decompose, interpret_kappa, markdown_report
 
 HERE = Path(__file__).parent
 

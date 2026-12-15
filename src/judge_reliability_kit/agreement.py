@@ -60,7 +60,9 @@ def cohen_kappa(a: Sequence[Hashable], b: Sequence[Hashable]) -> float:
     observed = sum(x == y for x, y in zip(a, b)) / n
     ca, cb = Counter(a), Counter(b)
     expected = sum((ca[k] / n) * (cb[k] / n) for k in set(ca) | set(cb))
-    if np.isclose(expected, 1.0):
+    # Only an exactly zero denominator is the degenerate case. A value merely
+    # close to 1 still has a defined kappa, and it can be below zero.
+    if expected == 1.0:
         return 1.0
     return float((observed - expected) / (1 - expected))
 
@@ -87,7 +89,7 @@ def fleiss_kappa(ratings: Sequence[Sequence[Hashable]]) -> float:
     p_bar = float(p_item.mean())
     p_cat = counts.sum(axis=0) / (n_items * n_judges)
     p_expected = float((p_cat ** 2).sum())
-    if np.isclose(p_expected, 1.0):
+    if p_expected == 1.0:
         return 1.0
     return float((p_bar - p_expected) / (1 - p_expected))
 
@@ -142,7 +144,7 @@ def krippendorff_alpha(
             else:
                 expected_num += coincidence[x] * coincidence[y] * delta(x, y)
     expected = expected_num / (total - 1) if total > 1 else 0.0
-    if np.isclose(expected, 0.0):
+    if expected == 0.0:
         return 1.0
     return float(1 - (observed_num / expected))
 

@@ -1,4 +1,4 @@
-"""Command line entry point: judgekit report ratings.json -o report.md"""
+"""Command line entry point: judge-reliability-kit report ratings.json -o report.md"""
 
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ def _report(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="judgekit",
+        prog="judge-reliability-kit",
         description=(
             "Decide whether an LLM judge panel can be trusted, and if not, "
             "whether to fix the rubric or the task."

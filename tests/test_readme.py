@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from judgekit.cli import main
+from judge_reliability_kit.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / "README.md").read_text(encoding="utf-8-sig")
@@ -21,7 +21,7 @@ def test_readme_opens_with_a_reproducible_example():
     assert "Homayoun Safarpour" in head
     assert "git clone https://github.com/homayoun-safarpour/judge-reliability-kit" in head
     assert "pip install -e" in head
-    assert "judgekit report examples/judge_panel_ratings.json" in head
+    assert "judge-reliability-kit report examples/judge_panel_ratings.json" in head
     assert "0.242" in head
     assert "rubric_underspecified" in head
     assert "docs/INTERVIEW.md" not in head

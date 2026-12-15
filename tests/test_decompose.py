@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from judgekit import AMBIGUOUS, CLEAN, UNDERSPECIFIED, UNSTABLE, decompose
+from judge_reliability_kit import AMBIGUOUS, CLEAN, UNDERSPECIFIED, UNSTABLE, decompose
 
 
 def _replicate(label, times=4):
