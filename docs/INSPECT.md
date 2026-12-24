@@ -15,6 +15,17 @@ scorer=[
 
 The second pass is what separates the causes. A grader that changes its own grade on the same answer points to an unclear sample. Graders that each repeat their grade, and still differ, point to unclear instructions.
 
+You already have a log with each grader once? Grade the stored answers a second time, without running the tested model again:
+
+```python
+from inspect_ai import score
+from inspect_ai.log import read_eval_log, write_eval_log
+
+log = read_eval_log("logs/my-run.eval")
+log = score(log, [model_graded_qa(model="openai/gpt-6-luna"), model_graded_qa(model="google/gemini-2.5-pro")], action="append")
+write_eval_log(log, "logs/my-run-twice.eval")
+```
+
 ## 2. Read the log
 
 ```bash
@@ -37,4 +48,5 @@ judge-reliability-kit report ratings.json
 - Listing each grader twice doubles the cost of grading.
 - With caching on, or at temperature 0, the second pass can repeat the first by design. Self-consistency then says little.
 - Stable graders that differ can also mean that one of them misreads clear instructions. Read some of the contested samples before you rewrite anything.
+- Checked with Inspect 0.3.298 and offline graders, not yet with paid models.
 - Agreement does not show that the grades are correct. For that you need human labels.

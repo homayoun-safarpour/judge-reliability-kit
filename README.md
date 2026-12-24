@@ -56,6 +56,7 @@ Exit 0 shows that the judges agree with each other. It does not show that they a
 | --- | --- |
 | Each judge rated each item at least twice, and you want to know why the panel disagrees | Yes |
 | You want a CI step that fails when panel kappa falls below 0.6 | Yes |
+| You run evals with [Inspect](https://inspect.aisi.org.uk) and list each model grader twice | Yes. `from-inspect` reads the log: see [Use it with Inspect](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/docs/INSPECT.md) |
 | You have one rating per judge per item | Only for the agreement functions such as `fleiss_kappa`. The diagnosis refuses single-pass input |
 | You want to know whether a judge changed over time against human anchors | No. Use [judge-drift-sentinel](https://github.com/homayoun-safarpour/judge-drift-sentinel) |
 | You want a model to grade answers | No. This package never calls a model. [judge-field-guide](https://github.com/homayoun-safarpour/judge-field-guide) lists tools that do |

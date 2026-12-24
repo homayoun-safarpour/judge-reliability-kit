@@ -1,7 +1,12 @@
-"""The reader for Inspect eval logs. Logs here are built by hand in the shape Inspect writes."""
+"""The reader for Inspect eval logs.
+
+Most logs here are built by hand. ``data/inspect_0_3_298.json`` was written by Inspect
+0.3.298 with offline graders that sign each grade, then cut down to the fields we read.
+"""
 
 import json
 import math
+from pathlib import Path
 
 import pytest
 
@@ -228,3 +233,25 @@ def test_report_says_that_items_were_left_out(tmp_path, capsys):
     capsys.readouterr()
     assert main(["report", str(out)]) == 0
     assert "1 of 3 items had no label" in capsys.readouterr().out
+
+
+def test_model_given_as_an_object_is_named_by_its_model():
+    settings = {"config": {}, "base_url": None, "model_args": {}}
+    scorers = [_scorer({"model": m, **settings}) for m in ("p/a", "p/a", "p/b", "p/b")]
+    assert set(ratings_from_inspect(_log([(1, 1, _row(*"CCII"))], scorers)).judges) == {"p/a", "p/b"}
+
+
+def test_log_written_by_inspect_gives_every_grade_to_the_judge_that_signed_it():
+    path = Path(__file__).parent / "data" / "inspect_0_3_298.json"
+    log = json.loads(path.read_text(encoding="utf-8"))
+    found = ratings_from_inspect(log)
+    assert set(found.judges) == {"fake/coin", "fake/odd_c", "fake/always_c"}
+    assert len(found.ratings) == 12  # 6 samples, 2 epochs
+    assert found.unused_scores == ["match"]
+    for sample in log["samples"]:
+        for judge, names in found.judges.items():
+            for name in names:
+                assert f"signed {judge}." in sample["scores"][name]["explanation"]
+    result = decompose(found.ratings)
+    assert result.intra_judge_agreement["fake/coin"] == 0.0
+    assert result.intra_judge_agreement["fake/odd_c"] == 1.0

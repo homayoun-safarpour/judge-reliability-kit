@@ -85,6 +85,8 @@ def _group_judges(log: Mapping, known: Sequence[str]) -> dict[str, list[str]]:
                 f"(scores: {', '.join(known) or 'none'}); use --judge NAME=score,score"
             )
         model = json.loads(options).get("model")
+        if isinstance(model, Mapping):  # get_model(...) is stored with its settings.
+            model = model.get("model")
         label = model if isinstance(model, str) and model else scorer_name
         if label in judges:  # Same model, other scorer or arguments: another judge.
             label = f"{label} ({names[0]})"
