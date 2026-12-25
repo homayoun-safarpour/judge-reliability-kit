@@ -17,6 +17,7 @@ from .decompose import (
     ItemVerdict,
     decompose,
 )
+from .inspect_log import InspectRatings, ratings_from_inspect
 from .probes import (
     ProbeResult,
     position_bias,
@@ -26,7 +27,7 @@ from .probes import (
 )
 from .report import markdown_report
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "AMBIGUOUS",
@@ -34,6 +35,7 @@ __all__ = [
     "UNDERSPECIFIED",
     "UNSTABLE",
     "Decomposition",
+    "InspectRatings",
     "ItemVerdict",
     "ProbeResult",
     "__version__",
@@ -46,6 +48,7 @@ __all__ = [
     "pairwise_kappas",
     "percent_agreement",
     "position_bias",
+    "ratings_from_inspect",
     "scale_direction_bias",
     "self_enhancement_bias",
     "verbosity_bias",

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "judge-reliability-kit"
-version = "0.2.0"
+version = "0.3.0"
 description = "Decide whether an LLM judge panel can be trusted - and whether to fix the rubric or the task."
 readme = "README.md"
 requires-python = ">=3.10"

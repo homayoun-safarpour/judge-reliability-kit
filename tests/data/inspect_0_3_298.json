@@ -1,0 +1,461 @@
+{
+ "version": 2,
+ "status": "success",
+ "eval": {
+  "packages": {
+   "inspect_ai": "0.3.298"
+  },
+  "scorers": [
+   {
+    "name": "match",
+    "options": {}
+   },
+   {
+    "name": "model_graded_qa",
+    "options": {
+     "model": "fake/coin"
+    }
+   },
+   {
+    "name": "model_graded_qa",
+    "options": {
+     "model": "fake/odd_c"
+    }
+   },
+   {
+    "name": "model_graded_qa",
+    "options": {
+     "model": "fake/always_c"
+    }
+   },
+   {
+    "name": "model_graded_qa",
+    "options": {
+     "model": "fake/coin"
+    }
+   },
+   {
+    "name": "model_graded_qa",
+    "options": {
+     "model": "fake/odd_c"
+    }
+   },
+   {
+    "name": "model_graded_qa",
+    "options": {
+     "model": "fake/always_c"
+    }
+   }
+  ]
+ },
+ "samples": [
+  {
+   "id": 1,
+   "epoch": 1,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 450"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 2,
+   "epoch": 1,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 451"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "epoch": 1,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 452"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "epoch": 1,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 453"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "epoch": 1,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 454"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "epoch": 1,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 455"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 1,
+   "epoch": 2,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 456"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 2,
+   "epoch": 2,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 457"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "epoch": 2,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 458"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "epoch": 2,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 459"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "epoch": 2,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 460"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "C",
+     "explanation": "signed fake/odd_c. GRADE: C"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "epoch": 2,
+   "scores": {
+    "match": {
+     "value": "I",
+     "explanation": "answer number 461"
+    },
+    "model_graded_qa": {
+     "value": "C",
+     "explanation": "signed fake/coin. GRADE: C"
+    },
+    "model_graded_qa1": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa2": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    },
+    "model_graded_qa3": {
+     "value": "I",
+     "explanation": "signed fake/coin. GRADE: I"
+    },
+    "model_graded_qa4": {
+     "value": "I",
+     "explanation": "signed fake/odd_c. GRADE: I"
+    },
+    "model_graded_qa5": {
+     "value": "C",
+     "explanation": "signed fake/always_c. GRADE: C"
+    }
+   }
+  }
+ ]
+}
