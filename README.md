@@ -2,6 +2,8 @@
 
 Three judges can be consistent with themselves and still disagree with each other.
 
+**Try it in your browser:** [live demo on Hugging Face](https://huggingface.co/spaces/Imperial92/judge-reliability-kit). Press an example button, or drop your own ratings file or Inspect log. The file stays in your browser.
+
 In the [sample report](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/examples/report.md), mean self-consistency is 0.867 and Fleiss’ kappa is 0.242. The two statistics answer different questions. Start with the items where individual judges repeat their answers but the panel splits. Those are good candidates for a clearer scoring rule.
 
 [Inspect the ratings](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/examples/judge_panel_ratings.json) · [Compare an ambiguous item](https://github.com/homayoun-safarpour/judge-reliability-kit/blob/main/examples/ambiguous_item_output.txt) · Homayoun Safarpour
